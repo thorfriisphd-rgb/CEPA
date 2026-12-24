@@ -1,0 +1,15 @@
+Species	Core_length	Identical	Substitutions	Deletions	Insertions	Coverage_pct	Identity_pct
+Homo_sapiens	586	586	0	0	0	100.00	100.00
+Amphimedon_queenslandica	586	367	219	0	2	100.00	62.63
+Drosophila_melanogaster	586	297	289	0	4	100.00	50.68
+Euperipatoides_rowelli	586	392	194	0	0	100.00	66.89
+Hydra_vulgaris	586	331	253	2	2	99.66	56.48
+Hydractinia_symbiolongicarpus	586	337	248	1	3	99.83	57.51
+Ischnura_elegans	586	378	208	0	6	100.00	64.51
+Lottia_gigantea	586	387	199	0	2	100.00	66.04
+Octopus_bimaculoides	586	385	199	2	0	99.66	65.70
+Ovis_aries	586	554	32	0	0	100.00	94.54
+Saccoglossus_kowalevskii	586	388	198	0	0	100.00	66.21
+Strigamia_maritima	586	376	203	7	0	98.81	64.16
+Strongylocentrotus_purpuratus	586	381	204	1	0	99.83	65.02
+Trichoplax_adhaerens	586	354	226	6	5	98.98	60.41

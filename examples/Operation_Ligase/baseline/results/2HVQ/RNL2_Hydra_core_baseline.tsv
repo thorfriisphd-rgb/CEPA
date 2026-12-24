@@ -1,0 +1,7 @@
+Species	Core_length	Identical	Identity_pct	Coverage_pct	Insertions	Deletions
+Hydra_vulgaris	255	255	100.00	100.00	0	0
+Hydractinia_symbiolongicarpus	255	136	53.33	99.22	14	2
+Amphimedon_queenslandica	255	95	37.25	97.25	44	7
+Naegleria_gruberi_A	255	86	33.73	96.86	37	8
+Naegleria_gruberi_B	255	69	27.06	96.47	57	9
+T4_Rnl2	255	65	25.49	89.80	20	26

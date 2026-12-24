@@ -1,0 +1,8 @@
+# Gambas Project File 3.0
+Startup=FMain
+Version=0.5.0
+Component=gb.image
+Component=gb.gui.qt
+Component=gb.form
+TabSize=2
+Packager=1

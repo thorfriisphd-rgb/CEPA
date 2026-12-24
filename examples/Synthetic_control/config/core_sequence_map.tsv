@@ -1,0 +1,6 @@
+Family	Sequence_ID	Taxon_key	Candidate
+ALPHA	alpha_ref	Unit_ref	
+ALPHA	alpha_A	Unit_dual	A
+ALPHA	alpha_B	Unit_dual	B
+BETA	beta_ref	Unit_beta	
+BETA	beta_other	Unit_ref	

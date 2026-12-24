@@ -1,0 +1,23 @@
+Taxon	IBAM	LIG1	LIG3	LIG4	RTCB	RNL5	RNL2
+Homo_sapiens	100.00	100.00	100.00	100.00	100.00	NA	NA
+Ovis_aries	100.00	100.00	100.00	100.00	100.00	NA	NA
+Saccoglossus_kowalevskii	99.08	100.00	100.00	98.71	100.00	NA	NA
+Strongylocentrotus_purpuratus	NA	99.54	99.83	99.84	100.00	NA	NA
+Oikopleura_dioica	NA	97.54	NA	NA	100.00	NA	NA
+Octopus_bimaculoides	98.46	100.00	99.66	98.87	100.00	NA	NA
+Lottia_gigantea	99.69	96.15	100.00	100.00	100.00	NA	NA
+Euperipatoides_rowelli	99.08	100.00	100.00	98.87	100.00	NA	NA
+Strigamia_maritima	97.23	85.69	98.81	99.19	100.00	NA	NA
+Ischnura_elegans	63.69	100.00	100.00	100.00	100.00	NA	NA
+Drosophila_melanogaster	NA	98.31	100.00	96.77	100.00	NA	NA
+Caenorhabditis_elegans	NA	95.54	NA	90.16	100.00	NA	NA
+Hydra_vulgaris	96.31	100.00	99.66	98.71	100.00	NA	100.00
+Hydractinia_symbiolongicarpus	97.85	100.00	99.83	99.03	100.00	NA	99.22
+Amphimedon_queenslandica	NA	99.38	100.00	100.00	100.00	NA	97.25
+Trichoplax_adhaerens	NA	100.00	98.98	99.19	100.00	NA	NA
+Naegleria_gruberi	87.38	97.54	NA	95.32	A:83.81 / B:86.23	100.00	A:96.86 / B:96.47
+Pacearchaeota_GCA_026016245.1	NA	89.85	NA	NA	96.56	NA	NA
+Pacearchaeota_ARS10	57.85	NA	NA	NA	94.74	NA	NA
+Hahella_chejuensis	62.46	NA	NA	NA	A:79.96 / B:80.57	93.90	NA
+Deinococcus_radiodurans	NA	NA	NA	NA	NA	86.85	NA
+T4_Rnl2	NA	NA	NA	NA	NA	NA	89.80

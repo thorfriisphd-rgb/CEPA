@@ -1,0 +1,257 @@
+
+' Gambas class file
+' CEPA v0.5 - RIMB desktop application
+
+Private hRoot As TextBox
+Private hProject As TextBox
+Private hOutput As TextBox
+Private hPython As TextBox
+
+Private hLog As TextArea
+Private hStatus As Label
+
+Private hVerify As Button
+Private hRun As Button
+Private hReport As Button
+Private hQuit As Button
+Private hProcess As Process
+
+Private bBusy As Boolean
+
+
+Public Sub Form_Open()
+
+  Dim hLabel As Label
+
+  Me.Text = "CEPA v0.5 - RIMB"
+  Me.Resize(1000, 780)
+
+  hLabel = New Label(Me)
+  hLabel.Text = "CEPA - Comparative Evolutionary Protein Analyzer"
+  hLabel.Move(16, 12, 968, 28)
+
+  hLabel = New Label(Me)
+  hLabel.Text = "Application directory:"
+  hLabel.Move(16, 48, 968, 22)
+
+  hRoot = New TextBox(Me)
+  hRoot.Move(16, 72, 968, 32)
+  hRoot.Text = Application.Env["CEPA_ROOT"]
+
+  hLabel = New Label(Me)
+  hLabel.Text = "Scientific project directory:"
+  hLabel.Move(16, 112, 968, 22)
+
+  hProject = New TextBox(Me)
+  hProject.Move(16, 136, 968, 32)
+  hProject.Text = Application.Env["CEPA_PROJECT"]
+
+  hLabel = New Label(Me)
+  hLabel.Text = "Output directory:"
+  hLabel.Move(16, 176, 968, 22)
+
+  hOutput = New TextBox(Me)
+  hOutput.Move(16, 200, 968, 32)
+  hOutput.Text = Application.Env["CEPA_OUTPUT"]
+
+  hLabel = New Label(Me)
+  hLabel.Text = "Python interpreter:"
+  hLabel.Move(16, 240, 968, 22)
+
+  hPython = New TextBox(Me)
+  hPython.Move(16, 264, 968, 32)
+  hPython.Text = Application.Env["CEPA_PYTHON"]
+
+  hVerify = New Button(Me) As "Verify"
+  hVerify.Text = "Verify baseline"
+  hVerify.Move(16, 312, 190, 40)
+
+  hRun = New Button(Me) As "RunPipeline"
+  hRun.Text = "Run CEPA pipeline"
+  hRun.Move(222, 312, 190, 40)
+
+  hReport = New Button(Me) As "OpenReport"
+  hReport.Text = "Open HTML report"
+  hReport.Move(428, 312, 190, 40)
+
+  hQuit = New Button(Me) As "ExitCEPA"
+  hQuit.Text = "Quit"
+  hQuit.Move(634, 312, 190, 40)
+
+  hStatus = New Label(Me)
+  hStatus.Text = "Ready"
+  hStatus.Move(16, 364, 968, 28)
+
+  hLog = New TextArea(Me)
+  hLog.Move(16, 398, 968, 360)
+  hLog.ReadOnly = True
+  hLog.Text = "Welcome to CEPA v0.5" & "\n"
+
+End
+
+
+Private Sub SetBusy(value As Boolean)
+
+  bBusy = value
+
+  hVerify.Enabled = Not value
+  hRun.Enabled = Not value
+  hReport.Enabled = Not value
+  hRoot.Enabled = Not value
+  hProject.Enabled = Not value
+  hOutput.Enabled = Not value
+  hPython.Enabled = Not value
+  hQuit.Enabled = Not value
+
+End
+
+
+Private Sub AppendLog(sText As String)
+
+  hLog.Text &= sText
+  hLog.Pos = hLog.Length
+
+End
+
+
+Private Sub StartPipeline(verifyOnly As Boolean)
+
+  Dim args As String[]
+  Dim launcher As String
+  Dim sProject As String
+  Dim sOutput As String
+
+  If bBusy Then Return
+
+  launcher = Trim(hRoot.Text) & "/run_pipeline.py"
+  sProject = Trim(hProject.Text)
+  sOutput = Trim(hOutput.Text)
+
+  If Not Exist(launcher) Then
+    Message.Error("CEPA launcher not found.")
+    Return
+  Endif
+
+  If Not Exist(Trim(hPython.Text)) Then
+    Message.Error("Python interpreter not found.")
+    Return
+  Endif
+
+  If Not Exist(sProject & "/config/core_manifest.tsv") Then
+    Message.Error("Project manifest not found.")
+    Return
+  Endif
+
+  If sOutput = "" Then
+    Message.Error("Specify an output directory.")
+    Return
+  Endif
+
+  args = [Trim(hPython.Text), "-u", launcher]
+
+  args.Add("--project")
+  args.Add(sProject)
+
+  args.Add("--output")
+  args.Add(sOutput)
+
+  If verifyOnly Then args.Add("--verify-only")
+
+  hLog.Text = ""
+  hStatus.Text = "CEPA running..."
+  SetBusy(True)
+
+  hProcess = Exec args For Read As "Pipeline"
+
+Catch
+
+  hStatus.Text = "Launch failed: " & Error.Text
+  SetBusy(False)
+
+End
+
+
+Public Sub Verify_Click()
+
+  StartPipeline(True)
+
+End
+
+
+Public Sub RunPipeline_Click()
+
+  StartPipeline(False)
+
+End
+
+
+Public Sub Pipeline_Read()
+
+  Dim sData As String
+  Dim n As Integer
+
+  n = Lof(Last)
+
+  If n > 0 Then
+    Read #Last, sData, n
+    AppendLog(sData)
+  Endif
+
+End
+
+
+Public Sub Pipeline_Error(sError As String)
+
+  AppendLog(sError)
+
+End
+
+
+Public Sub Pipeline_Kill()
+
+  Dim result As Integer
+
+  result = hProcess.Value
+
+  If result = 0 Then
+    hStatus.Text = "PASS - CEPA completed successfully"
+  Else
+    hStatus.Text = "FAIL - exit code " & CStr(result)
+  Endif
+
+  SetBusy(False)
+
+End
+
+
+Public Sub OpenReport_Click()
+
+  Dim path As String
+
+  path = Trim(hOutput.Text) & "/html/index.html"
+
+  If Not Exist(path) Then
+    Message.Error("Generate the HTML report first.")
+    Return
+  Endif
+
+  Exec ["xdg-open", path]
+
+End
+
+
+Public Sub ExitCEPA_Click()
+
+  Me.Close()
+
+End
+
+
+Public Sub Form_Close()
+
+  If bBusy Then
+    Message.Info("Please wait for CEPA to finish.")
+    Stop Event
+  Endif
+
+End

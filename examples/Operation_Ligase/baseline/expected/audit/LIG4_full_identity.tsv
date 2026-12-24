@@ -1,0 +1,17 @@
+Species	Core_length	Identical	Identity_pct	Coverage_pct	Insertions	Deletions
+Amphimedon_queenslandica	911	402	44.13	99.56	18	4
+Caenorhabditis_elegans	911	164	18.00	75.85	50	220
+Drosophila_melanogaster	911	258	28.32	95.72	46	39
+Euperipatoides_rowelli	911	421	46.21	99.01	8	9
+Homo_sapiens	911	911	100.00	100.00	0	0
+Hydra_vulgaris	911	399	43.80	96.82	8	29
+Hydractinia_symbiolongicarpus	911	408	44.79	98.35	9	15
+Ischnura_elegans	911	332	36.44	99.45	49	5
+Lottia_gigantea	911	452	49.62	99.67	10	3
+Naegleria_gruberi	911	291	31.94	96.16	103	35
+Octopus_bimaculoides	911	402	44.13	98.57	9	13
+Ovis_aries	911	809	88.80	100.00	0	0
+Saccoglossus_kowalevskii	911	454	49.84	99.01	7	9
+Strigamia_maritima	911	408	44.79	97.48	9	23
+Strongylocentrotus_purpuratus	911	453	49.73	99.78	7	2
+Trichoplax_adhaerens	911	423	46.43	99.12	9	8

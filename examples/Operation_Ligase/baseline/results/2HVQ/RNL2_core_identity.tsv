@@ -1,0 +1,13 @@
+Reference	Taxon	Core_aligned	Core_ID_pct	Anchored_aligned	Anchored_ID_pct
+Hydra_vulgaris	Hydra_vulgaris	255	100.00	229	100.00
+Hydra_vulgaris	Hydractinia_symbiolongicarpus	253	53.75	229	57.64
+Hydra_vulgaris	Amphimedon_queenslandica	248	38.31	226	38.05
+Hydra_vulgaris	Naegleria_gruberi_A	247	34.82	228	35.96
+Hydra_vulgaris	Naegleria_gruberi_B	246	28.05	226	28.76
+Hydra_vulgaris	T4_Rnl2	229	28.38	229	28.38
+T4_Rnl2	Hydra_vulgaris	229	28.38	229	28.38
+T4_Rnl2	Hydractinia_symbiolongicarpus	229	26.20	229	26.20
+T4_Rnl2	Amphimedon_queenslandica	226	29.65	226	29.65
+T4_Rnl2	Naegleria_gruberi_A	232	27.16	232	27.16
+T4_Rnl2	Naegleria_gruberi_B	235	31.49	235	31.49
+T4_Rnl2	T4_Rnl2	249	100.00	249	100.00

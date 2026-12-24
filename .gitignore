@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated analytical output
+/output/
+
+# Gambas generated files
+.gambas/
+*.gambas
+.settings
+.directory
+.startup
+.version
+
+# Temporary files
+*.log
+*~

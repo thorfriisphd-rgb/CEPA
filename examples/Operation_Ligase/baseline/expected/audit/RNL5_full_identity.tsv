@@ -1,0 +1,4 @@
+Species	Core_length	Identical	Identity_pct	Coverage_pct	Insertions	Deletions
+Naegleria_gruberi|XP_002669268.1	339	339	100.00	100.00	0	0
+Deinococcus_radiodurans|WP_010884030.1	339	89	26.25	89.68	35	35
+Hahella_chejuensis|WP_041599062.1	339	103	30.38	95.87	58	14

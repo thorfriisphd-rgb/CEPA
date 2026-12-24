@@ -1,0 +1,14 @@
+Species	Core_length	Identical	Identity_pct	Coverage_pct	Insertions	Deletions
+Homo_sapiens	325	325	100.00	100.00	0	0
+Ovis_aries	325	294	90.46	100.00	0	0
+Saccoglossus_kowalevskii	325	164	50.46	99.08	11	3
+Octopus_bimaculoides	325	148	45.54	98.46	8	5
+Lottia_gigantea	325	148	45.54	99.69	9	1
+Euperipatoides_rowelli	325	143	44.00	99.08	19	3
+Strigamia_maritima	325	126	38.77	97.23	5	9
+Ischnura_elegans	325	64	19.69	63.69	9	118
+Hydra_vulgaris	325	108	33.23	96.31	25	12
+Hydractinia_symbiolongicarpus	325	124	38.15	97.85	19	7
+Naegleria_gruberi	325	103	31.69	87.38	53	41
+Hahella_chejuensis	325	65	20.00	62.46	2	122
+Pacearchaeota	325	56	17.23	57.85	1	137
