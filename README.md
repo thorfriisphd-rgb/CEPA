@@ -3,7 +3,7 @@
 **Version 0.5 — Beta release candidate**
 
 Developed by Thor Einar Friis  
-Ronin Institute of Molecular Biology (RIMB), Norway
+Independent researcher, Ronin Institute of Molecular Biology (RIMB), Norway
 
 
 ## CEPA pipeline architecture
