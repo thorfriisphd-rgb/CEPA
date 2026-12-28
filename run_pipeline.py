@@ -15,14 +15,26 @@ SCRIPTS = ROOT / "scripts"
 parser = argparse.ArgumentParser(description=__doc__)
 
 parser.add_argument("--project", required=True, type=Path)
-parser.add_argument("--output", required=True, type=Path)
+parser.add_argument(
+    "--output",
+    type=Path,
+    help="Output directory (default: output/PROJECT_TIMESTAMP)"
+)
 
 parser.add_argument("--verify-only", action="store_true")
 
 args = parser.parse_args()
 
 project = args.project.resolve()
-output = args.output.resolve()
+
+if args.verify_only and args.output is None:
+    parser.error("--verify-only requires --output")
+
+if args.output is None:
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    output = ROOT / "output" / f"{project.name}_{timestamp}"
+else:
+    output = args.output.resolve()
 
 if args.verify_only:
     baseline = project / "baseline/expected/SHA256SUMS"

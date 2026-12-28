@@ -463,3 +463,28 @@ Modification of the analytical source code should
 not be necessary for datasets within CEPA's
 supported scope.
 
+### Automatic output directory naming
+
+For a new analysis, `--output` is optional. For example:
+
+```bash
+python run_pipeline.py --project examples/Synthetic_control
+```
+
+CEPA automatically creates an output directory under the
+application's `output/` directory using the convention:
+
+```text
+PROJECT_YYYYMMDD_HHMMSS
+```
+
+Timestamps use local time. Explicit output paths remain supported.
+Existing output directories are never overwritten.
+
+The desktop GUI also supports automatic timestamped output paths.
+Clear the output field to restore automatic naming after entering
+a custom path. The completed output path is retained for report
+viewing and baseline verification.
+
+The `--verify-only` option requires an explicit `--output` path
+identifying an existing analysis.

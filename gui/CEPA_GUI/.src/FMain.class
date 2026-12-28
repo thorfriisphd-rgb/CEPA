@@ -17,6 +17,7 @@ Private hQuit As Button
 Private hProcess As Process
 
 Private bBusy As Boolean
+Private sAutoOutput As String
 
 
 Public Sub Form_Open()
@@ -54,6 +55,11 @@ Public Sub Form_Open()
   hOutput.Move(16, 200, 968, 32)
   hOutput.Text = Application.Env["CEPA_OUTPUT"]
 
+  If Trim(hOutput.Text) = "" Then
+    sAutoOutput = DefaultOutput()
+    hOutput.Text = sAutoOutput
+  Endif
+
   hLabel = New Label(Me)
   hLabel.Text = "Python interpreter:"
   hLabel.Move(16, 240, 968, 22)
@@ -86,6 +92,26 @@ Public Sub Form_Open()
   hLog.Move(16, 398, 968, 360)
   hLog.ReadOnly = True
   hLog.Text = "Welcome to CEPA v0.5" & "\n"
+
+End
+
+
+Private Function DefaultOutput() As String
+
+  Dim sProject As String
+  Dim sName As String
+
+  sProject = Trim(hProject.Text)
+
+  If sProject = "" Then Return ""
+
+  While Right(sProject, 1) = "/" And Len(sProject) > 1
+    sProject = Left(sProject, Len(sProject) - 1)
+  Wend
+
+  sName = File.Name(sProject)
+
+  Return Trim(hRoot.Text) & "/output/" & sName & "_" & Format(Now, "yyyymmdd_hhnnss")
 
 End
 
@@ -140,6 +166,14 @@ Private Sub StartPipeline(verifyOnly As Boolean)
   If Not Exist(sProject & "/config/core_manifest.tsv") Then
     Message.Error("Project manifest not found.")
     Return
+  Endif
+
+  If Not verifyOnly Then
+    If sOutput = "" Or sOutput = sAutoOutput Then
+      sAutoOutput = DefaultOutput()
+      sOutput = sAutoOutput
+      hOutput.Text = sOutput
+    Endif
   Endif
 
   If sOutput = "" Then
