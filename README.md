@@ -5,6 +5,16 @@
 Developed by Thor Einar Friis  
 Ronin Institute of Molecular Biology (RIMB), Norway
 
+
+## CEPA pipeline architecture
+
+![CEPA comparative protein analysis pipeline](docs/images/CEPA_pipeline.png)
+
+*Conceptual overview of the five-stage CEPA workflow, from aligned
+protein sequences and project configuration to comparative
+conservation and coverage analysis, publication tables and
+interactive reports.*
+
 ## Overview
 
 CEPA is a GNU/Linux-native scientific application for
